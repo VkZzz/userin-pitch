@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Userin Platform - Engajamento Inteligente</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #6C5CE7;
+      --accent2: #00CEC9;
+      --accent3: #FD79A8;
+      --dark: #0a0a1a;
+      --card-bg: rgba(255,255,255,0.05);
+    }
+    .reveal {
+      font-family: 'Inter', sans-serif;
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: -0.02em;
+    }
+    .reveal h1 { font-size: 2.8em; }
+    .reveal h2 { font-size: 2em; }
+    .reveal h3 { font-size: 1.4em; }
+    .reveal p, .reveal li { font-weight: 300; font-size: 0.85em; line-height: 1.6; }
+    .reveal section { text-align: left; }
+
+    /* Gradient backgrounds */
+    .slide-gradient-1 { background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b69 100%); }
+    .slide-gradient-2 { background: linear-gradient(135deg, #0a0a1a 0%, #0d2137 50%, #0a3d62 100%); }
+    .slide-gradient-3 { background: linear-gradient(135deg, #0a0a1a 0%, #2d1b44 50%, #4a1942 100%); }
+    .slide-gradient-4 { background: linear-gradient(135deg, #0a0a1a 0%, #1a3a2a 50%, #0a4a3a 100%); }
+
+    /* Hero */
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.55em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 0.3em;
+    }
+    .hero-sub {
+      font-size: 1.1em !important;
+      font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      max-width: 700px;
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .cards-grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .card-icon {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 0.95em !important;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: var(--accent2);
+    }
+    .card p {
+      font-size: 0.7em !important;
+      color: rgba(255,255,255,0.6);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2.5em;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.65em;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* Section header */
+    .section-tag {
+      display: inline-block;
+      color: var(--accent2);
+      font-size: 0.55em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 2.2em !important;
+      line-height: 1.15;
+      margin-bottom: 0.2em;
+    }
+    .section-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9em !important;
+      max-width: 650px;
+    }
+
+    /* Feature list */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+    .feature-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.8em !important;
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-check {
+      color: var(--accent2);
+      font-size: 1.1em;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Journey flow visual */
+    .flow-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      min-width: 100px;
+    }
+    .flow-node-icon { font-size: 1.4em; display: block; margin-bottom: 4px; }
+    .flow-node-text { font-size: 0.6em !important; font-weight: 500; color: rgba(255,255,255,0.8); }
+    .flow-arrow { color: var(--accent); font-size: 1.2em; }
+    .flow-node.trigger { border-color: var(--accent); }
+    .flow-node.condition { border-color: #FDCB6E; }
+    .flow-node.action { border-color: var(--accent2); }
+
+    /* Channels */
+    .channel-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .channel-badge {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 16px 22px;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+    .channel-badge-icon { font-size: 1.6em; display: block; margin-bottom: 6px; }
+    .channel-badge-text { font-size: 0.7em !important; font-weight: 500; }
+
+    /* Pricing */
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: rgba(108,92,231,0.1);
+      transform: scale(1.05);
+    }
+    .pricing-name {
+      font-size: 0.75em !important;
+      font-weight: 600;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .pricing-price {
+      font-size: 2em;
+      font-weight: 900;
+      margin: 10px 0 5px;
+    }
+    .pricing-period {
+      font-size: 0.6em !important;
+      color: rgba(255,255,255,0.4);
+    }
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0;
+      text-align: left;
+    }
+    .pricing-features li {
+      font-size: 0.65em !important;
+      padding: 6px 0;
+      color: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* CTA */
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white !important;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 0.85em;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .cta-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px rgba(108,92,231,0.4);
+    }
+
+    /* Comparison table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.7em;
+    }
+    .compare-table th {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--accent);
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+    .compare-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.7);
+    }
+    .compare-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+    /* Animate */
+    .reveal .slides section .fragment.grow-in {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    .reveal .slides section .fragment.grow-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .cards-grid, .pricing-cards { grid-template-columns: 1fr; }
+      .cards-grid-3 { grid-template-columns: 1fr; }
+      .stats-row { flex-direction: column; gap: 15px; }
+      .flow-visual { flex-direction: column; }
+      .channel-badges { flex-direction: column; }
+    }
+
+    /* Slide number */
+    .reveal .slide-number { font-family: 'Inter', sans-serif; font-size: 14px; }
+
+    /* Progress bar */
+    .reveal .progress span { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: HERO -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b69 100%)">
+        <div style="text-align: center;">
+          <div class="hero-badge">Plataforma de Engajamento com IA</div>
+          <h1 class="hero-title" style="text-align: center;">Userin</h1>
+          <p class="hero-sub" style="text-align: center; margin: 0 auto;">Transforme visitantes em clientes com engajamento inteligente, automacao visual e IA em tempo real.</p>
+          <div class="stats-row">
+            <div class="stat">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Componentes<br>Inteligentes</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Canais de<br>Comunicacao</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">IA</div>
+              <div class="stat-label">Recomendacoes<br>em Tempo Real</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">0</div>
+              <div class="stat-label">Linhas de Codigo<br>Necessarias</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PROBLEMA -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #2d1b44 50%, #4a1942 100%)">
+        <div class="section-tag">O Problema</div>
+        <h2 class="section-title">Seus visitantes estao saindo<br>sem converter</h2>
+        <p class="section-desc">A maioria dos sites perde oportunidades por nao engajar visitantes no momento certo, com a mensagem certa, no canal certo.</p>
+        <div class="cards-grid" style="margin-top: 25px;">
+          <div class="card">
+            <span class="card-icon">97%</span>
+            <h3>Visitantes Perdidos</h3>
+            <p>A maioria dos visitantes sai do site sem realizar nenhuma acao. Sem engajamento ativo, cada visita e uma oportunidade desperdicada.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128337;</span>
+            <h3>Timing Errado</h3>
+            <p>Popups genericos no momento errado irritam os usuarios. Sem inteligencia comportamental, voce afasta em vez de converter.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128466;</span>
+            <h3>Ferramentas Fragmentadas</h3>
+            <p>Email numa ferramenta, SMS em outra, popups em outra. Dados espalhados, sem visao unificada do cliente.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128187;</span>
+            <h3>Depende de Dev</h3>
+            <p>Cada nova acao de engajamento requer desenvolvimento. Ciclos lentos, custos altos, oportunidades perdidas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: SOLUCAO -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b69 100%)">
+        <div class="section-tag">A Solucao</div>
+        <h2 class="section-title">Uma plataforma.<br>Engajamento completo.</h2>
+        <p class="section-desc">A Userin unifica engajamento on-site, automacao de jornadas e campanhas multicanal em uma unica plataforma inteligente.</p>
+        <div class="flow-visual" style="margin-top: 30px;">
+          <div class="flow-node trigger">
+            <span class="flow-node-icon">&#128065;</span>
+            <span class="flow-node-text">Visitante<br>chega ao site</span>
+          </div>
+          <span class="flow-arrow">&#8594;</span>
+          <div class="flow-node">
+            <span class="flow-node-icon">&#129302;</span>
+            <span class="flow-node-text">IA analisa<br>comportamento</span>
+          </div>
+          <span class="flow-arrow">&#8594;</span>
+          <div class="flow-node condition">
+            <span class="flow-node-icon">&#9889;</span>
+            <span class="flow-node-text">Regras e<br>condicoes</span>
+          </div>
+          <span class="flow-arrow">&#8594;</span>
+          <div class="flow-node action">
+            <span class="flow-node-icon">&#127919;</span>
+            <span class="flow-node-text">Acao<br>personalizada</span>
+          </div>
+          <span class="flow-arrow">&#8594;</span>
+          <div class="flow-node" style="border-color: var(--accent3);">
+            <span class="flow-node-icon">&#128176;</span>
+            <span class="flow-node-text">Conversao</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: SMART COMPONENTS -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #0d2137 50%, #0a3d62 100%)">
+        <div class="section-tag">Componentes Inteligentes</div>
+        <h2 class="section-title">Engaje com Smart Modals,<br>Buyer Cards e Minigames</h2>
+        <div class="cards-grid cards-grid-3" style="margin-top: 20px;">
+          <div class="card">
+            <span class="card-icon">&#128172;</span>
+            <h3>Smart Modals</h3>
+            <p>Popups inteligentes acionados por comportamento. Aparece na hora certa, com a oferta certa, para o visitante certo.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#127183;</span>
+            <h3>Buyer Cards</h3>
+            <p>Cards interativos com IA que engajam o visitante como um vendedor virtual. Recomendacoes personalizadas em tempo real.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#127922;</span>
+            <h3>Minigames</h3>
+            <p>Gamificacao para aumentar engajamento e viralidade. Roleta de premios, raspadinhas e mecanicas interativas.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#129513;</span>
+            <h3>Smart Blocks</h3>
+            <p>Blocos de conteudo reutilizaveis: headers, banners, CTAs. Monte experiencias modulares sem codigo.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128200;</span>
+            <h3>Tracking em Tempo Real</h3>
+            <p>Acompanhe cada clique, scroll e interacao. Dados comportamentais alimentam a inteligencia da plataforma.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#129520;</span>
+            <h3>Rules Engine</h3>
+            <p>Motor de regras avancado. Defina condicoes complexas para acionar acoes automaticamente baseadas em comportamento.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: JOURNEY BUILDER -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a3a2a 50%, #0a4a3a 100%)">
+        <div class="section-tag">Automacao Visual</div>
+        <h2 class="section-title">Journey Builder<br>100% No-Code</h2>
+        <p class="section-desc">Crie jornadas complexas de engajamento arrastando e conectando blocos. Sem uma linha de codigo.</p>
+        <div class="cards-grid" style="margin-top: 20px;">
+          <div class="card">
+            <span class="card-icon">&#9654;</span>
+            <h3>Triggers</h3>
+            <p>Inicie jornadas por evento, segmento, regra ou acao do usuario. Pageview, click, scroll, tempo na pagina e mais.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128256;</span>
+            <h3>Condicoes e A/B Test</h3>
+            <p>Divida fluxos com condicoes logicas. Teste variacoes com split testing nativo e otimize conversoes automaticamente.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#9889;</span>
+            <h3>Acoes Multicanal</h3>
+            <p>Envie SMS, Email, WhatsApp. Mostre modals, adicione tags, rastreie conversoes. Tudo dentro do mesmo fluxo.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128257;</span>
+            <h3>Simulacao</h3>
+            <p>Teste jornadas antes de publicar com perfis simulados. Valide cada caminho do fluxo sem impactar usuarios reais.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: CAMPANHAS MULTICANAL -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #2d1b44 50%, #4a1942 100%)">
+        <div class="section-tag">Campanhas</div>
+        <h2 class="section-title">Multicanal nativo.<br>Um unico lugar.</h2>
+        <p class="section-desc">Alcance seus clientes onde eles estao, com mensagens personalizadas em qualquer canal.</p>
+        <div class="channel-badges">
+          <div class="channel-badge">
+            <span class="channel-badge-icon">&#128231;</span>
+            <span class="channel-badge-text">Email</span>
+          </div>
+          <div class="channel-badge">
+            <span class="channel-badge-icon">&#128241;</span>
+            <span class="channel-badge-text">SMS</span>
+          </div>
+          <div class="channel-badge">
+            <span class="channel-badge-icon">&#128172;</span>
+            <span class="channel-badge-text">WhatsApp</span>
+          </div>
+          <div class="channel-badge">
+            <span class="channel-badge-icon">&#128276;</span>
+            <span class="channel-badge-text">RCS</span>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li><span class="feature-check">&#10003;</span> Segmentacao avancada de audiencia por comportamento e atributos</li>
+          <li><span class="feature-check">&#10003;</span> Templates HTML com editor visual e geracao por IA</li>
+          <li><span class="feature-check">&#10003;</span> Processamento assincrono em larga escala (Kafka)</li>
+          <li><span class="feature-check">&#10003;</span> Analytics de entrega, abertura e clique em tempo real</li>
+          <li><span class="feature-check">&#10003;</span> Short links com rastreamento integrado</li>
+        </ul>
+      </section>
+
+      <!-- SLIDE 7: IA -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b69 100%)">
+        <div class="section-tag">Inteligencia Artificial</div>
+        <h2 class="section-title">IA que entende<br>seu visitante</h2>
+        <p class="section-desc">Algoritmos de machine learning analisam comportamento em tempo real e recomendam as melhores acoes de engajamento.</p>
+        <div class="cards-grid" style="margin-top: 20px;">
+          <div class="card">
+            <span class="card-icon">&#129302;</span>
+            <h3>AI Buyer Agent</h3>
+            <p>Agente de IA que atua como vendedor virtual. Recomenda produtos e ofertas personalizadas baseado no perfil do visitante.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128161;</span>
+            <h3>Insights Automaticos</h3>
+            <p>A plataforma identifica padroes de comportamento e sugere otimizacoes nas jornadas e campanhas.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128221;</span>
+            <h3>Geracao de Conteudo</h3>
+            <p>Crie textos de email, copy de modals e mensagens de campanha com IA generativa integrada (OpenAI).</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#127891;</span>
+            <h3>Treinamento Custom</h3>
+            <p>Treine modelos especificos para seu negocio. A IA aprende com seus dados e melhora continuamente.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: SEGMENTACAO -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #0d2137 50%, #0a3d62 100%)">
+        <div class="section-tag">Segmentacao & CRM</div>
+        <h2 class="section-title">Conheca seu publico.<br>Engaje com precisao.</h2>
+        <div class="cards-grid" style="margin-top: 20px;">
+          <div class="card">
+            <span class="card-icon">&#128101;</span>
+            <h3>Gestao de Contatos</h3>
+            <p>Importe, gerencie e enriqueca sua base de contatos. Integracao com CRMs externos para sincronizacao bidirecional.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#127919;</span>
+            <h3>Segmentacao Avancada</h3>
+            <p>Crie segmentos dinamicos baseados em comportamento, atributos, tags e historico de interacoes.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128065;</span>
+            <h3>Perfis de Visitante</h3>
+            <p>Perfil completo em tempo real: dispositivo, localizacao, paginas visitadas, eventos e conversoes.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128278;</span>
+            <h3>Sistema de Ontologia</h3>
+            <p>Mapeamento de entidades e relacionamentos para logica de negocio complexa e segmentacao inteligente.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: ANALYTICS -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a3a2a 50%, #0a4a3a 100%)">
+        <div class="section-tag">Analytics</div>
+        <h2 class="section-title">Dados em tempo real.<br>Decisoes inteligentes.</h2>
+        <p class="section-desc">Dashboards interativos com metricas de engajamento, conversao e performance de campanhas.</p>
+        <div class="cards-grid cards-grid-3" style="margin-top: 20px;">
+          <div class="card">
+            <span class="card-icon">&#128200;</span>
+            <h3>Tempo Real</h3>
+            <p>Veja visitantes ativos, eventos e interacoes acontecendo agora no seu site.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128202;</span>
+            <h3>Conversoes</h3>
+            <p>Rastreie funis, configure metas e acompanhe taxa de conversao por canal.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128203;</span>
+            <h3>Campanhas</h3>
+            <p>Taxa de entrega, abertura, cliques e ROI por campanha e canal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: COMPARATIVO -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #2d1b44 50%, #4a1942 100%)">
+        <div class="section-tag">Comparativo</div>
+        <h2 class="section-title">Por que a Userin?</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Funcionalidade</th>
+              <th style="text-align:center; color: var(--accent2);">Userin</th>
+              <th style="text-align:center;">Intercom</th>
+              <th style="text-align:center;">HubSpot</th>
+              <th style="text-align:center;">OptinMonster</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Smart Modals com IA</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">&#10007;</td>
+              <td style="text-align:center;">&#10007;</td>
+              <td style="text-align:center;">Parcial</td>
+            </tr>
+            <tr>
+              <td>Journey Builder Visual</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">&#10003;</td>
+              <td style="text-align:center;">&#10003;</td>
+              <td style="text-align:center;">&#10007;</td>
+            </tr>
+            <tr>
+              <td>Campanhas Multicanal</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">Parcial</td>
+              <td style="text-align:center;">&#10003;</td>
+              <td style="text-align:center;">&#10007;</td>
+            </tr>
+            <tr>
+              <td>Gamificacao (Minigames)</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">&#10007;</td>
+              <td style="text-align:center;">&#10007;</td>
+              <td style="text-align:center;">&#10007;</td>
+            </tr>
+            <tr>
+              <td>Buyer Cards com IA</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">&#10007;</td>
+              <td style="text-align:center;">&#10007;</td>
+              <td style="text-align:center;">&#10007;</td>
+            </tr>
+            <tr>
+              <td>Rules Engine</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">Parcial</td>
+              <td style="text-align:center;">&#10003;</td>
+              <td style="text-align:center;">&#10007;</td>
+            </tr>
+            <tr>
+              <td>Tracking em Tempo Real</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">&#10003;</td>
+              <td style="text-align:center;">Parcial</td>
+              <td style="text-align:center;">&#10007;</td>
+            </tr>
+            <tr>
+              <td>100% No-Code</td>
+              <td style="text-align:center; color: var(--accent2);">&#10003;</td>
+              <td style="text-align:center;">Parcial</td>
+              <td style="text-align:center;">Parcial</td>
+              <td style="text-align:center;">&#10003;</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 11: INSTALACAO -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b69 100%)">
+        <div class="section-tag">Integracao</div>
+        <h2 class="section-title">Uma unica linha de codigo.<br>Pronto.</h2>
+        <p class="section-desc">Instale o tracker no seu site e comece a engajar em minutos. Compativel com qualquer plataforma web.</p>
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px 24px; margin-top: 25px; font-family: monospace;">
+          <div style="color: rgba(255,255,255,0.4); font-size: 0.65em; margin-bottom: 8px;">Copie e cole no seu site:</div>
+          <pre style="margin: 0; font-size: 0.65em; color: var(--accent2); line-height: 1.6; white-space: pre-wrap;"><code>&lt;script src="https://smarttrack.userin.app/analysis.js"
+        api-key="SUA_API_KEY" async&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <div class="cards-grid" style="margin-top: 20px;">
+          <div class="card" style="text-align: center;">
+            <span class="card-icon">&#9889;</span>
+            <h3>5 minutos</h3>
+            <p>Para instalar e comecar a rastrear visitantes</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <span class="card-icon">&#128274;</span>
+            <h3>Multi-tenant</h3>
+            <p>Dados isolados por empresa. Seguro e escalavel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CASOS DE USO -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #0d2137 50%, #0a3d62 100%)">
+        <div class="section-tag">Casos de Uso</div>
+        <h2 class="section-title">Para quem e a Userin?</h2>
+        <div class="cards-grid" style="margin-top: 20px;">
+          <div class="card">
+            <span class="card-icon">&#128722;</span>
+            <h3>E-commerce</h3>
+            <p>Recuperacao de carrinho, recomendacao de produtos, exit-intent offers, cupons personalizados por comportamento.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#127918;</span>
+            <h3>iGaming & Apostas</h3>
+            <p>Engajamento em tempo real, recompensas gamificadas, retencao de jogadores, CRM integrado.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128187;</span>
+            <h3>SaaS</h3>
+            <p>Onboarding interativo, feature adoption, prevencao de churn, upsell contextual baseado em uso.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">&#128218;</span>
+            <h3>Lead Generation</h3>
+            <p>Formularios inteligentes, qualificacao automatica, nurture journeys e scoring por engajamento.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: CTA FINAL -->
+      <section data-background-color="#0a0a1a" data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b69 100%)">
+        <div style="text-align: center;">
+          <div class="hero-badge">Comece Agora</div>
+          <h1 class="hero-title" style="text-align: center; font-size: 2.4em;">Pare de perder visitantes.<br>Comece a converter.</h1>
+          <p class="hero-sub" style="text-align: center; margin: 0 auto;">A Userin e a plataforma completa de engajamento inteligente que seu negocio precisa. IA, automacao e multicanal em um so lugar.</p>
+          <div style="margin-top: 30px;">
+            <a class="cta-button" href="#">Agende uma Demo</a>
+          </div>
+          <div style="margin-top: 40px; display: flex; justify-content: center; gap: 40px;">
+            <div class="stat">
+              <div class="stat-number" style="font-size: 1.5em;">&#128274;</div>
+              <div class="stat-label">Multi-tenant<br>Seguro</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" style="font-size: 1.5em;">&#9889;</div>
+              <div class="stat-label">Setup em<br>5 minutos</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" style="font-size: 1.5em;">&#129302;</div>
+              <div class="stat-label">IA<br>Integrada</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" style="font-size: 1.5em;">&#127760;</div>
+              <div class="stat-label">Multicanal<br>Nativo</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      width: 1100,
+      height: 700,
+      margin: 0.08,
+      transition: 'slide',
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+      center: true,
+      controls: true,
+      progress: true,
+      loop: false,
+    });
+  </script>
+</body>
+</html>
